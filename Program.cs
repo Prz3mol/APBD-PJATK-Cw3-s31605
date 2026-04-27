@@ -1,12 +1,10 @@
-using WebApplication1;
+/*using WebApplication1;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -14,22 +12,35 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 
-var roomlist = new List<Rooms>
-{
-    new Rooms { Id = 1, Name = "Room 1", Capacity = 2, Price = 100, Description = "This is room 1" },
-    new Rooms { Id = 2, Name = "Room 2", Capacity = 4, Price = 200, Description = "This is room 2" }
-};
-app.MapGet("/api/roomlist/{id:int}", (int id) =>
-{
-    var book = roomlist.FirstOrDefault(b => b.Id == id);
-    return book is null ? Results.NotFound() : Results.Ok(book);
-});
+app.Run();*/
 
+using WebApplication1;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// 1. Rejestracja usług
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer(); // Konieczne dla Swaggera
+builder.Services.AddSwaggerGen();           // Generuje dokumentację
+
+var app = builder.Build();
+
+// 2. Konfiguracja Pipeline
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();   // Generuje plik swagger.json
+    app.UseSwaggerUI(); // Tworzy interfejs graficzny pod /swagger
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
 
 app.Run();
